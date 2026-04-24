@@ -856,7 +856,7 @@
                 </div>
                 <div class="input-grid">
                     <div class="input-group"><label>Pégaso (Básico)</label><input type="number" id="petPegasus" placeholder="~1.169c"></div>
-                    <div class="input-group"><label>Fera Alada (Tier 1)</label><input type="number" id="petFeraAlada" placeholder="~450c"></div>
+                    <div class="input-group"><label>Fera Alada (Tier 1)</label><input type="number" id="petFeraAlada" placeholder="~100c"></div>
                     <div class="input-group"><label>Tigre Dentes-de-Sabre</label><input type="number" id="petTigre" placeholder="~250c"></div>
                     <div class="input-group"><label>Fera Casco de Ferro</label><input type="number" id="petCascoFerro" placeholder="~175c"></div>
                     <div class="input-group"><label>Dragãozinho</label><input type="number" id="petDragaozinho" placeholder="~1.600c"></div>
@@ -964,14 +964,14 @@
 
         const formulasPets = {
             pegasus: () => 1169, // R$ 90 bruto
-            feraAlada: () => 450,
+            feraAlada: () => 100,
             tigreDentesSabre: () => precosBasePets.bioleopardo * 2,
             feraCascoFerro: () => precosBasePets.cavalo + precosBasePets.urso + precosBasePets.javali + precosBasePets.cervo,
             dragaozinho: () => precosBasePets.cervoEspiritual + 675 + precosBasePets.bioleopardo,
             pixiu: () => precosBasePets.cervoEspiritual + precosBasePets.feraGalope + 1700,
             grifo: () => 1800,
-            unicornio: () => precosBasePets.feraEletromagnetica + 450 + precosBasePets.chifreGigante,
-            chifreGiganteEnergia: () => precosBasePets.chifreGigante + precosBasePets.feraEletromagnetica + 450,
+            unicornio: () => precosBasePets.feraEletromagnetica + formulasPets.feraAlada() + precosBasePets.chifreGigante,
+            chifreGiganteEnergia: () => precosBasePets.chifreGigante + precosBasePets.feraEletromagnetica + formulasPets.feraAlada(),
             dragaoAzul: () => 2600 + precosBasePets.feraGalope + 1700,
             quimera: () => precosBasePets.corcelFantasma + precosBasePets.feraGalope + 1800 + precosBasePets.cavaloAlado,
             orthrus: () => (precosBasePets.corcelFantasma * 2) + (precosBasePets.bioleopardo * 2) + 100 + 1700 // ~3900
