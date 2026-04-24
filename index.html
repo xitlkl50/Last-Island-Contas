@@ -845,6 +845,49 @@
                 </div>
             </div>
 
+            <!-- Seção: Possui Mecha? -->
+            <div class="section">
+                <label class="toggle-item" style="padding: 16px; border-color: rgba(52, 152, 219, 0.4);">
+                    <input type="checkbox" id="temMecha" onchange="toggleMechaSection()">
+                    <div class="toggle-info">
+                        <span class="toggle-name" style="font-size: 1rem;">🤖 A Conta Possui Mecha?</span>
+                        <span class="toggle-cost">Ative para mostrar peças de mecha</span>
+                    </div>
+                    <div class="toggle-switch"></div>
+                </label>
+            </div>
+
+            <!-- Seção: Peças de Mecha -->
+            <div class="section" id="secaoMechas" style="display: none; transition: opacity 0.3s;">
+                <div class="section-header">
+                    <div class="section-icon items" style="background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(41, 128, 185, 0.15));">⚙️</div>
+                    <div>
+                        <div class="section-title">Peças de Mecha</div>
+                        <div class="section-desc">Selecione as peças desbloqueadas</div>
+                    </div>
+                </div>
+                <div class="toggle-grid">
+                    <label class="toggle-item"><input type="checkbox" id="mCabinePadrao"><div class="toggle-info"><span class="toggle-name">Cabine Padrão</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mPernasSalto"><div class="toggle-info"><span class="toggle-name">Pernas de Salto</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mPernasPropulsora"><div class="toggle-info"><span class="toggle-name">Pernas Propulsoras</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mMetralhadora"><div class="toggle-info"><span class="toggle-name">Metralhadora</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mMartelo"><div class="toggle-info"><span class="toggle-name">Martelo</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mLancaFumaca"><div class="toggle-info"><span class="toggle-name">Lança Fumaça</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mCabineCamuflagem"><div class="toggle-info"><span class="toggle-name">Cabine Camuflagem</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mCabineFuga"><div class="toggle-info"><span class="toggle-name">Cabine de Fuga</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mEscudo"><div class="toggle-info"><span class="toggle-name">Escudo</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mCaixaArmazenamento"><div class="toggle-info"><span class="toggle-name">Caixa de Armazen.</span><span class="toggle-cost">1.199c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mLancaFoguete"><div class="toggle-info"><span class="toggle-name">Lança Foguete</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mDetectorEnergia"><div class="toggle-info"><span class="toggle-name">Detector Energia</span><span class="toggle-cost">1.099c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mCabineAquatica"><div class="toggle-info"><span class="toggle-name">Cabine Aquática</span><span class="toggle-cost">2.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mLancaChamas"><div class="toggle-info"><span class="toggle-name">Lança Chamas</span><span class="toggle-cost">1.199c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mLancadorBola"><div class="toggle-info"><span class="toggle-name">Lanç. Bola Energ.</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mDispositivoJato"><div class="toggle-info"><span class="toggle-name">Dispositivo de Jato</span><span class="toggle-cost">2.299c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mSniperPesado"><div class="toggle-info"><span class="toggle-name">Sniper Pesado</span><span class="toggle-cost">1.099c</span></div><div class="toggle-switch"></div></label>
+                    <label class="toggle-item"><input type="checkbox" id="mPesRapidos"><div class="toggle-info"><span class="toggle-name">Pés Rápidos</span><span class="toggle-cost">1.299c</span></div><div class="toggle-switch"></div></label>
+                </div>
+            </div>
+
             <!-- Seção: Pets de Fusão e Genética -->
             <div class="section">
                 <div class="section-header">
@@ -951,6 +994,27 @@
             heliAtaque: 24 * VALOR_REAL_MEDALHA // 3600
         };
 
+        const PRECOS_MECHA = {
+            cabinePadrao: 1299,
+            pernasSalto: 1299,
+            pernasPropulsora: 1299,
+            metralhadora: 1299,
+            martelo: 1299,
+            lancaFumaca: 1299,
+            cabineCamuflagem: 1299,
+            cabineFuga: 1299,
+            escudo: 1299,
+            caixaArmazenamento: 1199,
+            lancaFoguete: 1299,
+            detectorEnergia: 1099,
+            cabineAquatica: 2299,
+            lancaChamas: 1199,
+            lancadorBola: 1299,
+            dispositivoJato: 2299,
+            sniperPesado: 1099,
+            pesRapidos: 1299
+        };
+
         const precosBasePets = {
             bioleopardo: 125,
             cavalo: 45, urso: 45, javali: 45, cervo: 40,
@@ -1014,6 +1078,36 @@
 
             const totalVeiculos = cMotoEsp + cMotoArm + cLancha + cBlindado + cHeliLeve + cJipe + cDrone + cAsaVerde + cAsaSkate + cTankCamuf + cLancaMisseis + cHeliAtaque;
 
+            // Mechas
+            let totalMechas = 0;
+            let mRows = '';
+            if (document.getElementById('temMecha').checked) {
+                const addMecha = (id, nome, preco) => {
+                    if (document.getElementById(id).checked) {
+                        totalMechas += preco;
+                        mRows += buildRow('🤖 ' + nome, preco);
+                    }
+                };
+                addMecha('mCabinePadrao', 'Cabine Padrão', PRECOS_MECHA.cabinePadrao);
+                addMecha('mPernasSalto', 'Pernas de Salto', PRECOS_MECHA.pernasSalto);
+                addMecha('mPernasPropulsora', 'Pernas Propulsoras', PRECOS_MECHA.pernasPropulsora);
+                addMecha('mMetralhadora', 'Metralhadora', PRECOS_MECHA.metralhadora);
+                addMecha('mMartelo', 'Martelo', PRECOS_MECHA.martelo);
+                addMecha('mLancaFumaca', 'Lança Fumaça', PRECOS_MECHA.lancaFumaca);
+                addMecha('mCabineCamuflagem', 'Cabine Camuflagem', PRECOS_MECHA.cabineCamuflagem);
+                addMecha('mCabineFuga', 'Cabine de Fuga', PRECOS_MECHA.cabineFuga);
+                addMecha('mEscudo', 'Escudo', PRECOS_MECHA.escudo);
+                addMecha('mCaixaArmazenamento', 'Caixa de Armazen.', PRECOS_MECHA.caixaArmazenamento);
+                addMecha('mLancaFoguete', 'Lança Foguete', PRECOS_MECHA.lancaFoguete);
+                addMecha('mDetectorEnergia', 'Detector Energia', PRECOS_MECHA.detectorEnergia);
+                addMecha('mCabineAquatica', 'Cabine Aquática', PRECOS_MECHA.cabineAquatica);
+                addMecha('mLancaChamas', 'Lança Chamas', PRECOS_MECHA.lancaChamas);
+                addMecha('mLancadorBola', 'Lanç. Bola Energ.', PRECOS_MECHA.lancadorBola);
+                addMecha('mDispositivoJato', 'Dispositivo de Jato', PRECOS_MECHA.dispositivoJato);
+                addMecha('mSniperPesado', 'Sniper Pesado', PRECOS_MECHA.sniperPesado);
+                addMecha('mPesRapidos', 'Pés Rápidos', PRECOS_MECHA.pesRapidos);
+            }
+
             // Pets de Fusão e Genética
             const qPegasus = parseInt(document.getElementById('petPegasus').value) || 0;
             const qFeraAlada = parseInt(document.getElementById('petFeraAlada').value) || 0;
@@ -1049,7 +1143,7 @@
 
             const totalCosmeticos = cuponsSkins + cuponsEmote;
 
-            const totalCupons = cuponsFisica + cuponsMental + totalVeiculos + totalPetsFusao + totalCosmeticos;
+            const totalCupons = cuponsFisica + cuponsMental + totalVeiculos + totalMechas + totalPetsFusao + totalCosmeticos;
 
             // Cálculo Final
             const valorInvestido = totalCupons * PRECO_CUPOM;
@@ -1091,6 +1185,9 @@
             if (cTankCamuf > 0) rows += buildRow('Tanque Camuflagem (99 Med.)', cTankCamuf);
             if (cLancaMisseis > 0) rows += buildRow('Lança-Mísseis (99 Med.)', cLancaMisseis);
             if (cHeliAtaque > 0) rows += buildRow('Heli de Ataque (24 Med.)', cHeliAtaque);
+
+            // Mechas
+            rows += mRows;
 
             // Pets de Fusão
             if (cPegasus > 0) rows += buildRow(qPegasus + 'x Pégaso', cPegasus);
@@ -1136,6 +1233,18 @@
             btn.style.transform = 'scale(0.97)';
             setTimeout(() => { btn.style.transform = ''; }, 150);
         });
+
+        function toggleMechaSection() {
+            const mechaSec = document.getElementById('secaoMechas');
+            if (document.getElementById('temMecha').checked) {
+                mechaSec.style.display = 'block';
+                // Usando opacidade básica para a animação
+                mechaSec.style.opacity = '0';
+                setTimeout(() => mechaSec.style.opacity = '1', 10);
+            } else {
+                mechaSec.style.display = 'none';
+            }
+        }
     </script>
 
 </body>
