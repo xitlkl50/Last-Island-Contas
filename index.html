@@ -855,6 +855,7 @@
                     </div>
                 </div>
                 <div class="input-grid">
+                    <div class="input-group"><label>Pégaso (Básico)</label><input type="number" id="petPegasus" placeholder="~1.169c"></div>
                     <div class="input-group"><label>Fera Alada (Tier 1)</label><input type="number" id="petFeraAlada" placeholder="~450c"></div>
                     <div class="input-group"><label>Tigre Dentes-de-Sabre</label><input type="number" id="petTigre" placeholder="~250c"></div>
                     <div class="input-group"><label>Fera Casco de Ferro</label><input type="number" id="petCascoFerro" placeholder="~175c"></div>
@@ -962,6 +963,7 @@
         };
 
         const formulasPets = {
+            pegasus: () => 1169, // R$ 90 bruto
             feraAlada: () => 450,
             tigreDentesSabre: () => precosBasePets.bioleopardo * 2,
             feraCascoFerro: () => precosBasePets.cavalo + precosBasePets.urso + precosBasePets.javali + precosBasePets.cervo,
@@ -1013,6 +1015,7 @@
             const totalVeiculos = cMotoEsp + cMotoArm + cLancha + cBlindado + cHeliLeve + cJipe + cDrone + cAsaVerde + cAsaSkate + cTankCamuf + cLancaMisseis + cHeliAtaque;
 
             // Pets de Fusão e Genética
+            const qPegasus = parseInt(document.getElementById('petPegasus').value) || 0;
             const qFeraAlada = parseInt(document.getElementById('petFeraAlada').value) || 0;
             const qTigre = parseInt(document.getElementById('petTigre').value) || 0;
             const qCascoFerro = parseInt(document.getElementById('petCascoFerro').value) || 0;
@@ -1025,6 +1028,7 @@
             const qQuimera = parseInt(document.getElementById('petQuimera').value) || 0;
             const qOrthrus = parseInt(document.getElementById('petOrthrus').value) || 0;
 
+            const cPegasus = qPegasus * formulasPets.pegasus();
             const cFeraAlada = qFeraAlada * formulasPets.feraAlada();
             const cTigre = qTigre * formulasPets.tigreDentesSabre();
             const cCascoFerro = qCascoFerro * formulasPets.feraCascoFerro();
@@ -1037,7 +1041,7 @@
             const cQuimera = qQuimera * formulasPets.quimera();
             const cOrthrus = qOrthrus * formulasPets.orthrus();
 
-            const totalPetsFusao = cFeraAlada + cTigre + cCascoFerro + cDragaozinho + cPixiu + cGrifo + cUnicornio + cChifreEnergia + cDragaoAzul + cQuimera + cOrthrus;
+            const totalPetsFusao = cPegasus + cFeraAlada + cTigre + cCascoFerro + cDragaozinho + cPixiu + cGrifo + cUnicornio + cChifreEnergia + cDragaoAzul + cQuimera + cOrthrus;
 
             // Cosméticos e Extras
             const cuponsSkins = (parseInt(document.getElementById('itemSkins').value) || 0) * PRECOS.skin;
@@ -1089,6 +1093,7 @@
             if (cHeliAtaque > 0) rows += buildRow('Heli de Ataque (24 Med.)', cHeliAtaque);
 
             // Pets de Fusão
+            if (cPegasus > 0) rows += buildRow(qPegasus + 'x Pégaso', cPegasus);
             if (cFeraAlada > 0) rows += buildRow(qFeraAlada + 'x Fera Alada', cFeraAlada);
             if (cTigre > 0) rows += buildRow(qTigre + 'x Tigre Dentes-de-Sabre', cTigre);
             if (cCascoFerro > 0) rows += buildRow(qCascoFerro + 'x Fera Casco de Ferro', cCascoFerro);
