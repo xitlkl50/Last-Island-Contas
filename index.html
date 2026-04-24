@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Conta - Last Island of Survival</title>
+    <meta name="description"
+        content="Calcule o valor estimado de revenda da sua conta do Last Island of Survival. Baseado em cupons gastos com talentos, veículos e skins.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f39c12;
+            --primary-light: #f1c40f;
+            --primary-dark: #e67e22;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --success-dark: #27ae60;
+            --dark-bg: #0a0e17;
+            --dark-surface: #111827;
+            --dark-card: #1a2332;
+            --dark-card-hover: #1f2b3d;
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --glow-primary: rgba(243, 156, 18, 0.15);
+            --glow-success: rgba(46, 204, 113, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(243, 156, 18, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(231, 76, 60, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(46, 204, 113, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle 8s infinite;
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 7s;
+        }
+
+        .particle:nth-child(2) {
+            left: 25%;
+            animation-delay: 1.5s;
+            animation-duration: 9s;
+        }
+
+        .particle:nth-child(3) {
+            left: 40%;
+            animation-delay: 3s;
+            animation-duration: 6s;
+        }
+
+        .particle:nth-child(4) {
+            left: 55%;
+            animation-delay: 0.5s;
+            animation-duration: 8s;
+        }
+
+        .particle:nth-child(5) {
+            left: 70%;
+            animation-delay: 2s;
+            animation-duration: 10s;
+        }
+
+        .particle:nth-child(6) {
+            left: 85%;
+            animation-delay: 4s;
+            animation-duration: 7s;
+        }
+
+        .particle:nth-child(7) {
+            left: 15%;
+            animation-delay: 2.5s;
+            animation-duration: 11s;
+        }
+
+        .particle:nth-child(8) {
+            left: 60%;
+            animation-delay: 1s;
+            animation-duration: 6.5s;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.2;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 520px;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header card */
+        .header-card {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+            border-radius: 16px 16px 0 0;
+            padding: 28px 24px 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 255, 255, 0.03) 10px,
+                    rgba(255, 255, 255, 0.03) 20px);
+            animation: shimmer 20s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from {
+                transform: translateX(-50%);
+            }
+
+            to {
+                transform: translateX(0%);
+            }
+        }
+
+        .header-card .logo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .header-card h1 {
+            position: relative;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.02em;
+        }
+
+        .header-card .subtitle {
+            position: relative;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Main body */
+        .main-body {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 16px 16px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .section-icon.talent {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.2), rgba(231, 76, 60, 0.15));
+        }
+
+        .section-icon.items {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(155, 89, 182, 0.15));
+        }
+
+        .section-icon.skins {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(26, 188, 156, 0.15));
+        }
+
+        .section-icon.extras {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(231, 76, 60, 0.15));
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .section-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Input groups */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--dark-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--glow-primary), 0 2px 8px rgba(0, 0, 0, 0.2);
+            background: rgba(17, 24, 39, 0.9);
+        }
+
+        .input-group input:hover:not(:focus) {
+            border-color: rgba(255, 255, 255, 0.12);
+            background: var(--dark-card-hover);
+        }
+
+        /* Button */
+        .btn-calculate {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-calculate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-calculate:hover::before {
+            left: 100%;
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Result box */
+        .result-box {
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--success-dark), var(--success));
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: none;
+            animation: resultPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 30px var(--glow-success);
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(255, 255, 255, 0.03) 8px,
+                    rgba(255, 255, 255, 0.03) 16px);
+        }
+
+        @keyframes resultPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .result-label {
+            position: relative;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .result-value {
+            position: relative;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.02em;
+        }
+
+        .result-detail {
+            position: relative;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 8px;
+        }
+
+        /* Breakdown section */
+        .breakdown {
+            margin-top: 16px;
+            background: var(--dark-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .breakdown.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .breakdown-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 0.82rem;
+        }
+
+        .breakdown-row:not(:last-child) {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breakdown-label {
+            color: var(--text-secondary);
+        }
+
+        .breakdown-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .breakdown-total {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(243, 156, 18, 0.3);
+        }
+
+        .breakdown-total .breakdown-label {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .breakdown-total .breakdown-value {
+            color: var(--success);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer-note {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .footer-note .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header-card {
+                padding: 22px 18px 18px;
+            }
+
+            .header-card h1 {
+                font-size: 1.2rem;
+            }
+
+            .main-body {
+                padding: 18px;
+            }
+
+            .input-grid {
+                gap: 8px;
+            }
+
+            .result-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Number input arrows styling */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 0.5;
+        }
+
+        /* Toggle switch for formulas */
+        .toggle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--dark-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .toggle-item:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            background: var(--dark-card-hover);
+        }
+
+        .toggle-item:has(input:checked) {
+            border-color: var(--primary);
+            background: rgba(243, 156, 18, 0.08);
+            box-shadow: 0 0 0 2px var(--glow-primary);
+        }
+
+        .toggle-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .toggle-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .toggle-cost {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            background: #374151;
+            border-radius: 11px;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            background: #6b7280;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toggle-item:has(input:checked) .toggle-switch {
+            background: var(--primary);
+        }
+
+        .toggle-item:has(input:checked) .toggle-switch::after {
+            left: 21px;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-item input[type="checkbox"] {
+            display: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header-card">
+            <span class="logo-icon">⚔️</span>
+            <h1>Calculadora de Valor de Conta</h1>
+            <p class="subtitle">Last Island of Survival — LKL V2</p>
+        </div>
+
+        <!-- Main body -->
+        <div class="main-body">
+
+            <!-- Seção: Talentos -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon talent">💪</div>
+                    <div>
+                        <div class="section-title">Talentos (Nível)</div>
+                        <div class="section-desc">Informe o nível atual de cada talento</div>
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Força Física</label>
+                        <input type="number" id="lvlFisica" placeholder="Ex: 6" min="1" max="38">
+                    </div>
+                    <div class="input-group">
+                        <label>Força Mental</label>
+                        <input type="number" id="lvlMental" placeholder="Ex: 11" min="1" max="50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção: Garagem e Tecnologias -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon items">🏎️</div>
+                    <div>
+                        <div class="section-title">Garagem e Tecnologias</div>
+                        <div class="section-desc">Selecione as fórmulas que a conta possui</div>
+                    </div>
+                </div>
+                <div class="toggle-grid">
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemMotoEsp">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🏍️ Moto Esportiva</span>
+                            <span class="toggle-cost">4.999 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemMotoArm">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🏍️ Moto Armada</span>
+                            <span class="toggle-cost">4.880 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemLancha">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🚤 Lancha de Luxo</span>
+                            <span class="toggle-cost">3.680 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemBlindado">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🛡️ Carro Blindado</span>
+                            <span class="toggle-cost">2.800 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemHeliLeve">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🚁 Helicóptero Leve</span>
+                            <span class="toggle-cost">2.688 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemJipe">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🚙 Veículo de Guerra</span>
+                            <span class="toggle-cost">1.376 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemDrone">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🛸 Drone</span>
+                            <span class="toggle-cost">3.200 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemAsaVerde">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🪂 Asa Delta Verde</span>
+                            <span class="toggle-cost">3.000 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="itemAsaSkate">
+                        <div class="toggle-info">
+                            <span class="toggle-name">🛹 Asa Delta Skate</span>
+                            <span class="toggle-cost">2.800 cupons</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <!-- Itens de Medalhas -->
+                    <label class="toggle-item medalha" style="border-color: rgba(241, 196, 15, 0.4);">
+                        <input type="checkbox" id="itemTankCamuflagem">
+                        <div class="toggle-info">
+                            <span class="toggle-name" style="color: #f1c40f;">🚀 Tanque Camuflagem</span>
+                            <span class="toggle-cost">99 Med. (x1.5)</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item medalha" style="border-color: rgba(241, 196, 15, 0.4);">
+                        <input type="checkbox" id="itemLancaMisseis">
+                        <div class="toggle-info">
+                            <span class="toggle-name" style="color: #f1c40f;">🚀 Lança-Mísseis</span>
+                            <span class="toggle-cost">99 Med. (x1.5)</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                    <label class="toggle-item medalha" style="border-color: rgba(241, 196, 15, 0.4);">
+                        <input type="checkbox" id="itemHeliAtaque">
+                        <div class="toggle-info">
+                            <span class="toggle-name" style="color: #f1c40f;">🚁 Heli de Ataque</span>
+                            <span class="toggle-cost">24 Med. (x1.5)</span>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Seção: Pets de Fusão e Genética -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon items" style="background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(241, 196, 15, 0.15));">🧬</div>
+                    <div>
+                        <div class="section-title">Pets de Fusão e Genética</div>
+                        <div class="section-desc">Informe a quantidade de cada pet que possui</div>
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="input-group"><label>Fera Alada (Tier 1)</label><input type="number" id="petFeraAlada" placeholder="~450c"></div>
+                    <div class="input-group"><label>Tigre Dentes-de-Sabre</label><input type="number" id="petTigre" placeholder="~250c"></div>
+                    <div class="input-group"><label>Fera Casco de Ferro</label><input type="number" id="petCascoFerro" placeholder="~175c"></div>
+                    <div class="input-group"><label>Dragãozinho</label><input type="number" id="petDragaozinho" placeholder="~1.600c"></div>
+                    <div class="input-group"><label>Pixiu (Tier 2)</label><input type="number" id="petPixiu" placeholder="~2.600c"></div>
+                    <div class="input-group"><label>Grifo</label><input type="number" id="petGrifo" placeholder="~1.800c"></div>
+                    <div class="input-group"><label>Unicórnio</label><input type="number" id="petUnicornio" placeholder="~1.700c"></div>
+                    <div class="input-group"><label>Chifre Gig. de Energia</label><input type="number" id="petChifreEnergia" placeholder="~1.700c"></div>
+                    <div class="input-group"><label>Dragão Azul (Precioso)</label><input type="number" id="petDragaoAzul" placeholder="~4.400c"></div>
+                    <div class="input-group"><label>Quimera</label><input type="number" id="petQuimera" placeholder="~4.600c"></div>
+                    <div class="input-group"><label>Orthrus</label><input type="number" id="petOrthrus" placeholder="~3.900c"></div>
+                </div>
+            </div>
+
+            <!-- Seção: Cosméticos e Extras -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon extras">✨</div>
+                    <div>
+                        <div class="section-title">Cosméticos e Extras</div>
+                        <div class="section-desc">Skins e emotes</div>
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Skins de Personagem</label>
+                        <input type="number" id="itemSkins" placeholder="1.288c cada">
+                    </div>
+                    <div class="input-group">
+                        <label>Emotes de Dança</label>
+                        <input type="number" id="itemEmote" placeholder="300c cada">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão -->
+            <button class="btn-calculate" id="btnCalc" onclick="calcularValor()">
+                ⚡ CALCULAR VALOR ESTIMADO
+            </button>
+
+            <!-- Resultado -->
+            <div class="result-box" id="caixaResultado">
+                <div class="result-label">Valor Estimado de Revenda</div>
+                <div class="result-value" id="valorFinal">R$ 0,00</div>
+                <div class="result-detail" id="resultDetail"></div>
+            </div>
+
+            <!-- Breakdown detalhado -->
+            <div class="breakdown" id="breakdown">
+                <div class="breakdown-title">📊 Detalhamento</div>
+                <div id="breakdownContent"></div>
+            </div>
+
+            <!-- Footer -->
+            <p class="footer-note">
+                Cálculo baseado em <span class="highlight">R$ 0,077 / cupom</span> com margem de <span
+                    class="highlight">40%</span> de revenda.<br>
+                Os valores são estimativas e podem variar conforme o mercado.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Tabelas de garrafas por nível (dados do jogo)
+        const garrafasFisica = [0, 5, 5, 5, 5, 5, 5, 10, 8, 8, 8, 8, 8, 16, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 40, 20, 20, 20, 20, 60, 30, 30, 30, 30, 30, 30, 30, 80];
+        const garrafasMental = [0, 1, 1, 1, 1, 10, 5, 5, 5, 5, 5, 20, 10, 10, 10, 10, 10, 30, 15, 15, 15, 15, 15, 15, 40, 20, 20, 20, 20, 20, 20, 50, 25, 25, 25, 25, 25, 25, 25, 60, 30, 30, 30, 30, 30, 30, 30, 30, 30, 80];
+
+        // Preços fixos dos itens em cupons
+        // Preços fixos dos itens em cupons
+        const PRECOS = {
+            motoEsportiva: 4999,
+            motoArmada: 4880,
+            lancha: 3680,
+            blindado: 2800,
+            heliLeve: 2688,
+            jipe: 1376,
+            drone: 3200,
+            asaVerde: 3000,
+            asaSkate: 2800,
+            skin: 1288,
+            montaria: 999,
+            pet: 690, // Pet Comum
+            emote: 300
+        };
+
+        const MULTIPLICADOR_MEDALHA = 1.5;
+        const VALOR_BASE_MEDALHA = 100; // 100 cupons
+        const VALOR_REAL_MEDALHA = VALOR_BASE_MEDALHA * MULTIPLICADOR_MEDALHA; // 150 cupons
+
+        const PRECOS_MEDALHAS = {
+            tanque: 99 * VALOR_REAL_MEDALHA, // 14850
+            lancaMisseis: 99 * VALOR_REAL_MEDALHA, // 14850
+            heliAtaque: 24 * VALOR_REAL_MEDALHA // 3600
+        };
+
+        const precosBasePets = {
+            bioleopardo: 125,
+            cavalo: 45, urso: 45, javali: 45, cervo: 40,
+            cervoEspiritual: 800,
+            feraGalope: 100,
+            chifreGigante: 650,
+            feraEletromagnetica: 600,
+            corcelFantasma: 999,
+            cavaloAlado: 1700
+        };
+
+        const formulasPets = {
+            feraAlada: () => 450,
+            tigreDentesSabre: () => precosBasePets.bioleopardo * 2,
+            feraCascoFerro: () => precosBasePets.cavalo + precosBasePets.urso + precosBasePets.javali + precosBasePets.cervo,
+            dragaozinho: () => precosBasePets.cervoEspiritual + 675 + precosBasePets.bioleopardo,
+            pixiu: () => precosBasePets.cervoEspiritual + precosBasePets.feraGalope + 1700,
+            grifo: () => 1800,
+            unicornio: () => precosBasePets.feraEletromagnetica + 450 + precosBasePets.chifreGigante,
+            chifreGiganteEnergia: () => precosBasePets.chifreGigante + precosBasePets.feraEletromagnetica + 450,
+            dragaoAzul: () => 2600 + precosBasePets.feraGalope + 1700,
+            quimera: () => precosBasePets.corcelFantasma + precosBasePets.feraGalope + 1800 + precosBasePets.cavaloAlado,
+            orthrus: () => (precosBasePets.corcelFantasma * 2) + (precosBasePets.bioleopardo * 2) + 100 + 1700 // ~3900
+        };
+
+        function calcularValor() {
+            const PRECO_CUPOM = 0.077; // R$ por cupom
+            const FATOR_REVENDA = 0.40; // 40% do valor investido
+
+            let cuponsFisica = 0;
+            let cuponsMental = 0;
+
+            // Calcular Cupons — Força Física
+            const lvlF = parseInt(document.getElementById('lvlFisica').value) || 0;
+            for (let i = 0; i < lvlF; i++) {
+                cuponsFisica += (garrafasFisica[i] || 0) * 59;
+            }
+
+            // Calcular Cupons — Força Mental
+            const lvlM = parseInt(document.getElementById('lvlMental').value) || 0;
+            for (let i = 0; i < lvlM; i++) {
+                cuponsMental += (garrafasMental[i] || 0) * 29;
+            }
+
+            // Fórmulas de Veículos
+            const cMotoEsp = document.getElementById('itemMotoEsp').checked ? PRECOS.motoEsportiva : 0;
+            const cMotoArm = document.getElementById('itemMotoArm').checked ? PRECOS.motoArmada : 0;
+            const cLancha = document.getElementById('itemLancha').checked ? PRECOS.lancha : 0;
+            const cBlindado = document.getElementById('itemBlindado').checked ? PRECOS.blindado : 0;
+            const cHeliLeve = document.getElementById('itemHeliLeve').checked ? PRECOS.heliLeve : 0;
+            const cJipe = document.getElementById('itemJipe').checked ? PRECOS.jipe : 0;
+            const cDrone = document.getElementById('itemDrone').checked ? PRECOS.drone : 0;
+            const cAsaVerde = document.getElementById('itemAsaVerde').checked ? PRECOS.asaVerde : 0;
+            const cAsaSkate = document.getElementById('itemAsaSkate').checked ? PRECOS.asaSkate : 0;
+
+            // Fórmulas de Medalhas
+            const cTankCamuf = document.getElementById('itemTankCamuflagem').checked ? PRECOS_MEDALHAS.tanque : 0;
+            const cLancaMisseis = document.getElementById('itemLancaMisseis').checked ? PRECOS_MEDALHAS.lancaMisseis : 0;
+            const cHeliAtaque = document.getElementById('itemHeliAtaque').checked ? PRECOS_MEDALHAS.heliAtaque : 0;
+
+            const totalVeiculos = cMotoEsp + cMotoArm + cLancha + cBlindado + cHeliLeve + cJipe + cDrone + cAsaVerde + cAsaSkate + cTankCamuf + cLancaMisseis + cHeliAtaque;
+
+            // Pets de Fusão e Genética
+            const qFeraAlada = parseInt(document.getElementById('petFeraAlada').value) || 0;
+            const qTigre = parseInt(document.getElementById('petTigre').value) || 0;
+            const qCascoFerro = parseInt(document.getElementById('petCascoFerro').value) || 0;
+            const qDragaozinho = parseInt(document.getElementById('petDragaozinho').value) || 0;
+            const qPixiu = parseInt(document.getElementById('petPixiu').value) || 0;
+            const qGrifo = parseInt(document.getElementById('petGrifo').value) || 0;
+            const qUnicornio = parseInt(document.getElementById('petUnicornio').value) || 0;
+            const qChifreEnergia = parseInt(document.getElementById('petChifreEnergia').value) || 0;
+            const qDragaoAzul = parseInt(document.getElementById('petDragaoAzul').value) || 0;
+            const qQuimera = parseInt(document.getElementById('petQuimera').value) || 0;
+            const qOrthrus = parseInt(document.getElementById('petOrthrus').value) || 0;
+
+            const cFeraAlada = qFeraAlada * formulasPets.feraAlada();
+            const cTigre = qTigre * formulasPets.tigreDentesSabre();
+            const cCascoFerro = qCascoFerro * formulasPets.feraCascoFerro();
+            const cDragaozinho = qDragaozinho * formulasPets.dragaozinho();
+            const cPixiu = qPixiu * formulasPets.pixiu();
+            const cGrifo = qGrifo * formulasPets.grifo();
+            const cUnicornio = qUnicornio * formulasPets.unicornio();
+            const cChifreEnergia = qChifreEnergia * formulasPets.chifreGiganteEnergia();
+            const cDragaoAzul = qDragaoAzul * formulasPets.dragaoAzul();
+            const cQuimera = qQuimera * formulasPets.quimera();
+            const cOrthrus = qOrthrus * formulasPets.orthrus();
+
+            const totalPetsFusao = cFeraAlada + cTigre + cCascoFerro + cDragaozinho + cPixiu + cGrifo + cUnicornio + cChifreEnergia + cDragaoAzul + cQuimera + cOrthrus;
+
+            // Cosméticos e Extras
+            const cuponsSkins = (parseInt(document.getElementById('itemSkins').value) || 0) * PRECOS.skin;
+            const cuponsEmote = (parseInt(document.getElementById('itemEmote').value) || 0) * PRECOS.emote;
+
+            const totalCosmeticos = cuponsSkins + cuponsEmote;
+
+            const totalCupons = cuponsFisica + cuponsMental + totalVeiculos + totalPetsFusao + totalCosmeticos;
+
+            // Cálculo Final
+            const valorInvestido = totalCupons * PRECO_CUPOM;
+            const valorRevenda = valorInvestido * FATOR_REVENDA;
+
+            // Exibir resultado
+            const resultBox = document.getElementById('caixaResultado');
+            document.getElementById('valorFinal').innerText = "R$ " + valorRevenda.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('resultDetail').innerText = totalCupons.toLocaleString('pt-BR') + " cupons totais • R$ " + valorInvestido.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " investido";
+            resultBox.classList.add('show');
+            resultBox.style.display = 'block';
+
+            // Re-trigger animation
+            resultBox.style.animation = 'none';
+            resultBox.offsetHeight; // force reflow
+            resultBox.style.animation = '';
+
+            // Breakdown detalhado
+            const breakdown = document.getElementById('breakdown');
+            const content = document.getElementById('breakdownContent');
+
+            let rows = '';
+
+            if (cuponsFisica > 0) rows += buildRow('Força Física (Nv. ' + lvlF + ')', cuponsFisica);
+            if (cuponsMental > 0) rows += buildRow('Força Mental (Nv. ' + lvlM + ')', cuponsMental);
+            
+            // Veículos
+            if (cMotoEsp > 0) rows += buildRow('Moto Esportiva', cMotoEsp);
+            if (cMotoArm > 0) rows += buildRow('Moto Armada', cMotoArm);
+            if (cLancha > 0) rows += buildRow('Lancha de Luxo', cLancha);
+            if (cBlindado > 0) rows += buildRow('Carro Blindado', cBlindado);
+            if (cHeliLeve > 0) rows += buildRow('Helicóptero Leve', cHeliLeve);
+            if (cJipe > 0) rows += buildRow('Veículo de Guerra', cJipe);
+            if (cDrone > 0) rows += buildRow('Drone', cDrone);
+            if (cAsaVerde > 0) rows += buildRow('Asa Delta Verde', cAsaVerde);
+            if (cAsaSkate > 0) rows += buildRow('Asa Delta Skate', cAsaSkate);
+            
+            // Medalhas
+            if (cTankCamuf > 0) rows += buildRow('Tanque Camuflagem (99 Med.)', cTankCamuf);
+            if (cLancaMisseis > 0) rows += buildRow('Lança-Mísseis (99 Med.)', cLancaMisseis);
+            if (cHeliAtaque > 0) rows += buildRow('Heli de Ataque (24 Med.)', cHeliAtaque);
+
+            // Pets de Fusão
+            if (cFeraAlada > 0) rows += buildRow(qFeraAlada + 'x Fera Alada', cFeraAlada);
+            if (cTigre > 0) rows += buildRow(qTigre + 'x Tigre Dentes-de-Sabre', cTigre);
+            if (cCascoFerro > 0) rows += buildRow(qCascoFerro + 'x Fera Casco de Ferro', cCascoFerro);
+            if (cDragaozinho > 0) rows += buildRow(qDragaozinho + 'x Dragãozinho', cDragaozinho);
+            if (cPixiu > 0) rows += buildRow(qPixiu + 'x Pixiu', cPixiu);
+            if (cGrifo > 0) rows += buildRow(qGrifo + 'x Grifo', cGrifo);
+            if (cUnicornio > 0) rows += buildRow(qUnicornio + 'x Unicórnio', cUnicornio);
+            if (cChifreEnergia > 0) rows += buildRow(qChifreEnergia + 'x Chifre Gig. Energia', cChifreEnergia);
+            if (cDragaoAzul > 0) rows += buildRow(qDragaoAzul + 'x Dragão Azul', cDragaoAzul);
+            if (cQuimera > 0) rows += buildRow(qQuimera + 'x Quimera', cQuimera);
+            if (cOrthrus > 0) rows += buildRow(qOrthrus + 'x Orthrus', cOrthrus);
+
+            // Cosmeticos
+            if (cuponsSkins > 0) rows += buildRow('Skins', cuponsSkins);
+            if (cuponsEmote > 0) rows += buildRow('Emotes', cuponsEmote);
+
+            rows += '<div class="breakdown-row breakdown-total">' +
+                '<span class="breakdown-label">Total de Cupons</span>' +
+                '<span class="breakdown-value">' + totalCupons.toLocaleString('pt-BR') + '</span>' +
+                '</div>';
+
+            content.innerHTML = rows;
+            breakdown.classList.add('show');
+            breakdown.style.display = 'block';
+
+            // Scroll suave até o resultado
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function buildRow(label, cupons) {
+            return '<div class="breakdown-row">' +
+                '<span class="breakdown-label">' + label + '</span>' +
+                '<span class="breakdown-value">' + cupons.toLocaleString('pt-BR') + 'c</span>' +
+                '</div>';
+        }
+
+        // Efeito de ripple no botão
+        document.getElementById('btnCalc').addEventListener('click', function (e) {
+            const btn = this;
+            btn.style.transform = 'scale(0.97)';
+            setTimeout(() => { btn.style.transform = ''; }, 150);
+        });
+    </script>
+
+</body>
+
+</html>
